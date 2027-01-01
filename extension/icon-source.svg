@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#09090b"/>
+  <rect x="5" y="5" width="118" height="118" fill="none" stroke="#f8f8f9" stroke-width="4"/>
+  <text x="64" y="33" text-anchor="middle" fill="#fff" font-family="monospace" font-size="22" font-weight="700">WHY</text>
+  <path fill="#f4f4f5" d="M38 41h39l14 14v46H38z"/>
+  <path fill="#a1a1aa" d="M77 41v14h14z"/>
+  <path fill="#09090b" d="M46 64h13v6H46zm25 0h13v6H71zM54 88h20v7H54z"/>
+  <path fill="#ff5b45" d="M56 52h14v7h-7v8h-7v8h-8v10H38V70h10V60h8z"/>
+  <text x="64" y="118" text-anchor="middle" fill="#fff" font-family="monospace" font-size="17" font-weight="700">PDF?</text>
+</svg>

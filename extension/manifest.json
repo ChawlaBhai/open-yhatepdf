@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "yHatePDF: quick PDF tools",
+  "version": "1.2.0",
+  "description": "Opens the PDF tool you need in one click. The tools run in your browser and nothing is uploaded.",
+  "permissions": [
+    "contextMenus"
+  ],
+  "action": {
+    "default_title": "Open yHatePDF quick tools",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "open-pdf-studio": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y",
+        "mac": "Alt+Shift+Y"
+      },
+      "description": "Open yHatePDF PDF Studio"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
