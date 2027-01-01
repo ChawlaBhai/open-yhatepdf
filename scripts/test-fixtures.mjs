@@ -51,7 +51,10 @@ await save("word.docx", await Packer.toBuffer(new Document({ sections: [{ childr
 { const p = new PptxGenJS(); for (const t of ["Slide about staples", "Slide about regret"]) p.addSlide().addText(t, { x: 1, y: 1, w: 8, h: 1, fontSize: 30 }); await save("slides.pptx", Buffer.from(await p.write({ outputType: "nodebuffer" }))); }
 await save("notes.md", "# Big heading\n\nSome **bold** words, and 500 rupees written as ₹500.\n\n- first point\n- second point\n\n1. numbered\n\nनमस्ते दुनिया\n");
 await save("table.csv", 'Name,Role,Note\nAda,Engineer,"likes, commas"\nGrace,Admiral,₹500\n');
-await save("page.html", "<h1>Heading here</h1><p>Paragraph with <b>bold</b>.</p><script>alert(1)</script><ul><li>one</li><li>two</li></ul>");
+await save("page.html", "<h1>Heading here</h1><p>Paragraph with <b>bold</b>.</p><script>alert(1)</script><ul><li>one</li><li>two</li></ul>"
+  // things that try to run or to load when the page is shown
+  + "<img src=x onerror=ran=1><p onmouseover=ran=1 style=\"background:url(/x)\">hover</p><svg><style><img src=x onerror=ran=1></style></svg><math><mtext><table><mglyph><style><img src=x onerror=ran=1></style></mglyph></table></mtext></math>"
+  + "<noscript><p title=\"</noscript><img src=x onerror=ran=1>\"></noscript><xmp><img src=x onerror=ran=1></xmp><p>&lt;img src=x onerror=ran=1&gt;</p><a href=\"javascript:ran=1\">link</a><iframe srcdoc=\"<script>parent.ran=1</script>\"></iframe>");
 
 await save("long.csv", "Name,Amount\n" + Array.from({ length: 90 }, (_, i) => `Row ${i + 1},${i * 10}`).join("\n"));
 { const w = new ExcelJS.Workbook(), s = w.addWorksheet("Long"); s.addRow(["Name", "Amount", "Share"]); for (let i = 1; i <= 90; i++) { const r = s.addRow([`Row ${i}`, i * 1000 * 1.18, .18]); r.getCell(2).numFmt = "#,##0.00"; r.getCell(3).numFmt = "0%"; } await save("long.xlsx", Buffer.from(await w.xlsx.writeBuffer())); }

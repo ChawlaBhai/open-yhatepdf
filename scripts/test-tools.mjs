@@ -94,7 +94,7 @@ t("excel-to-pdf", "sheet.xlsx", pdf(1, d => { must(/Ada/.test(d.all) && /86/.tes
 t("pdf-to-excel", "table.pdf", async file => { const w = new ExcelJS.Workbook(); await w.xlsx.load(readFileSync(file)); const s = w.worksheets[0]; must(s.getCell("B2").value === "London", `B2 is ${s.getCell("B2").value}`); must(String(s.getCell("C3").value) === "86", "C3"); });
 t("powerpoint-to-pdf", "slides.pptx", pdf(2, d => must(/staples/.test(d.pages[0].text), "text missing")));
 t("pdf-to-powerpoint", "alpha.pdf", async file => must((await zip(file)).names.filter(n => /slides\/slide\d+\.xml$/.test(n)).length === 3, "slides"));
-t("html-to-pdf", "page.html", pdf(1, d => must(/Heading here/.test(d.all.replace(/\s+/g, " ")) && !/alert/.test(d.all), "text")));
+t("html-to-pdf", "page.html", pdf(1, d => must(/Heading here/.test(d.all.replace(/\s+/g, " ")) && !/alert/.test(d.all), "text")), { act: async p => { await p.locator(".html-preview h1").waitFor(); await p.waitForTimeout(300); must(await p.evaluate(() => window.ran === undefined && !document.querySelector(".html-preview :is([style],[onerror],[onmouseover],[src],[href],img,a,svg)")), "the preview let something through"); } });
 t("markdown-to-pdf", "notes.md", pdf(1, async (d) => { must(/Big heading/.test(d.all) && !/\*\*/.test(d.all), "text"); }));
 t("csv-to-pdf", "table.csv", pdf(1, d => must(/likes, commas/.test(d.all), "quoted cell")));
 t("images-to-pdf", ["first.png", "second.jpg", "first.webp"], pdf(3, async (d, file) => { const v = await look(file, 1); must(v.at(.1, .1)[2] > 180, "wrong picture first"); }));

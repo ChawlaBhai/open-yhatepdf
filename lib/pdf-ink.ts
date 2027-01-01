@@ -20,13 +20,13 @@ export async function turned(page: PDFPage, cx: number, cy: number, clockwise: n
 }
 
 export type TextStyle = "regular" | "bold" | "italic" | "bolditalic" | "mono" | "signature";
-const FACES: Record<TextStyle, { font: StandardFonts; css: string }> = {
-  regular: { font: StandardFonts.Helvetica, css: "400 $px Helvetica, Arial, sans-serif" },
-  bold: { font: StandardFonts.HelveticaBold, css: "700 $px Helvetica, Arial, sans-serif" },
-  italic: { font: StandardFonts.HelveticaOblique, css: "italic 400 $px Helvetica, Arial, sans-serif" },
-  bolditalic: { font: StandardFonts.HelveticaBoldOblique, css: "italic 700 $px Helvetica, Arial, sans-serif" },
-  mono: { font: StandardFonts.Courier, css: "400 $px Courier, monospace" },
-  signature: { font: StandardFonts.TimesRomanItalic, css: "italic 400 $px Georgia, serif" },
+const FACES: Record<TextStyle, { font: StandardFonts; css: (size: number) => string }> = {
+  regular: { font: StandardFonts.Helvetica, css: size => `400 ${size}px Helvetica, Arial, sans-serif` },
+  bold: { font: StandardFonts.HelveticaBold, css: size => `700 ${size}px Helvetica, Arial, sans-serif` },
+  italic: { font: StandardFonts.HelveticaOblique, css: size => `italic 400 ${size}px Helvetica, Arial, sans-serif` },
+  bolditalic: { font: StandardFonts.HelveticaBoldOblique, css: size => `italic 700 ${size}px Helvetica, Arial, sans-serif` },
+  mono: { font: StandardFonts.Courier, css: size => `400 ${size}px Courier, monospace` },
+  signature: { font: StandardFonts.TimesRomanItalic, css: size => `italic 400 ${size}px Georgia, serif` },
 };
 const SHARP = 4; // how much finer than the page a drawn picture of a word is
 let pen: CanvasRenderingContext2D | null = null;
@@ -46,7 +46,7 @@ export class Ink {
   private writes(text: string, style: TextStyle) { try { this.face(style).encodeText(text); return true; } catch { return false; } }
   width(text: string, size: number, style: TextStyle = "regular") {
     if (this.writes(text, style)) return this.face(style).widthOfTextAtSize(text, size);
-    const c = canvasPen(); c.font = FACES[style].css.replace("$", String(size * SHARP)); return c.measureText(text).width / SHARP;
+    const c = canvasPen(); c.font = FACES[style].css(size * SHARP); return c.measureText(text).width / SHARP;
   }
   /** x and y are where the first letter stands. */
   async text(page: PDFPage, text: string, o: { x: number; y: number; size: number; style?: TextStyle; color?: Color & { red?: number; green?: number; blue?: number }; opacity?: number }) {
@@ -59,7 +59,7 @@ export class Ink {
     let picture = this.pictures.get(id); const width = this.width(text, size, style);
     if (!picture) {
       const canvas = document.createElement("canvas"); canvas.width = Math.ceil((width + size) * SHARP); canvas.height = Math.ceil(size * 2 * SHARP);
-      const c = canvas.getContext("2d")!; c.font = FACES[style].css.replace("$", String(size * SHARP)); c.fillStyle = css; c.fillText(text, size * .5 * SHARP, size * 1.4 * SHARP);
+      const c = canvas.getContext("2d")!; c.font = FACES[style].css(size * SHARP); c.fillStyle = css; c.fillText(text, size * .5 * SHARP, size * 1.4 * SHARP);
       picture = await this.pdf.embedPng(canvas.toDataURL("image/png")); this.pictures.set(id, picture);
     }
     return picture;

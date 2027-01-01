@@ -5,7 +5,7 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:30
 export const siteName = "yHatePDF";
 /** Where people write when something breaks. Leave NEXT_PUBLIC_SUPPORT_EMAIL empty and the site shows no contact line. */
 export const support = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
-export const supportLink = `mailto:${support.replace("+", "%2B")}?subject=${siteName}`;
+export const supportLink = `mailto:${support.replaceAll("+", "%2B")}?subject=${siteName}`;
 export const siteDescription = "52 free PDF tools that run inside your browser: merge, split, compress, convert, sign, lock and redact. No account, no watermark, and your files are never uploaded.";
 export const absoluteUrl = (path = "/") => new URL(path, `${siteUrl}/`).toString();
 /** Bump when the pages really change. The sitemap reads it. */
