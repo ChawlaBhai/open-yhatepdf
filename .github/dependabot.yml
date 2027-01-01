@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Only security updates come by themselves. Other package updates are made by hand, with the tests.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
