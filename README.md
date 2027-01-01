@@ -11,6 +11,7 @@ The live version is [yhatepdf.site](https://www.yhatepdf.site).
 ## Check it yourself
 
 You don't have to believe that no file leaves. Your browser can show you.
+Start your own copy first ([Run it](#run-it)); the live site also counts visits with Google Analytics, and this edition has no analytics.
 
 1. Open a tool, for example Merge PDF, and press F12 (on a Mac, Cmd+Option+I).
 2. Open the **Network** panel and clear it.
