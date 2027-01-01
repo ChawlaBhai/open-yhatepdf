@@ -1,14 +1,24 @@
-# yHatePDF
+<p align="center"><img src="docs/media/logo.png" width="300" alt="yHatePDF. The logo reads: why hate PDF? The word hate is scratched out."></p>
 
-52 PDF tools that run inside your browser. Your files never leave it.
+<p align="center"><b>52 PDF tools that run inside your browser. Your files never leave it.</b></p>
 
-![The front page: a smug PDF on a red cutting mat, with buttons to tear, staple, crush, scribble on, redact and stamp it](docs/home.webp)
+<p align="center">
+<a href="https://github.com/ChawlaBhai/open-yhatepdf/actions/workflows/ci.yml"><img src="https://github.com/ChawlaBhai/open-yhatepdf/actions/workflows/ci.yml/badge.svg" alt="Build and test"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-17191b" alt="Licence: Apache 2.0"></a>
+<img src="https://img.shields.io/badge/runs%20in-the%20browser-14664f" alt="Runs in the browser">
+</p>
+
+![The front page. A sheet of paper with a smug face lies on a red cutting mat. A page is torn out of it, it is stamped NOT AGAIN and crushed into a ball. Then it locks itself with a yellow padlock, and the password is on a sticky note next to it.](docs/media/hero.webp)
+
+<p align="center"><sub>The front page. Every hit runs the real tool on a real file: Tear splits it, Stamp prints on it, Crush took this one from 687 KB to 40 KB.</sub></p>
 
 You want to join two files. Most websites for that want an upload, then an account, then a payment. Everything needed for the job is already in the browser, so this project does it there. It is a plain website without a backend: you can run it on your own computer, or put it online for your team.
 
-The live version is [yhatepdf.site](https://www.yhatepdf.site).
+## Nothing is uploaded, and you can check
 
-## Check it yourself
+![Chrome's developer tools next to the Merge PDF page. Three files were merged. The list shows only the page's own scripts and pictures, and the page says: uploaded so far, 0 bytes.](docs/media/network.webp)
+
+<p align="center"><sub>Chrome's own Network panel after merging three files. The lines are the page fetching its parts. The ones that start with data: are the small page pictures, made on your device.</sub></p>
 
 You don't have to believe that no file leaves. Your browser can show you.
 Start your own copy first ([Run it](#run-it)); the live site also counts visits with Google Analytics, and this edition has no analytics.
@@ -17,11 +27,29 @@ Start your own copy first ([Run it](#run-it)); the live site also counts visits 
 2. Open the **Network** panel and clear it.
 3. Add your files and run the tool.
 
-Every line you see is the page fetching one of its own parts with a GET request. Click through them: no line carries your file, its name or its text. Then open the tool again, load a file, turn off your internet and finish the job.
+Every line you see is the page fetching one of its own parts with a GET request. Click through them: no line carries your file, its name or its text. To see it in one go, type `-method:GET` into the filter box: the list is empty. Then open the tool again, load a file, turn off your internet and finish the job.
 
 The tests check the same thing. `npm test` runs all 52 tools in Chrome, writes down every request, and fails if one goes to another site or is anything but a plain GET. The site also sends a Content-Security-Policy that lets its pages talk to their own address only.
 
-## What it does
+## Merge, with the pages in front of you
+
+![Three PDFs are added to Merge PDF. The page with the map is dragged from last to second place, then Merge is pressed and the new file is saved.](docs/media/merge.webp)
+
+<p align="center"><sub>Three files in, one page dragged to where it belongs, one file out.</sub></p>
+
+Split, organize, rotate, crop and the other page tools work on the same board. **PDF Studio** goes further: mix pages from several files, add text, pictures, signatures and black bars, then export once.
+
+## Redact, so that it is gone
+
+![An invented application for a flat is open in Redact PDF. A black bar is dragged over the phone and account number, then burned in. The page says the words under the bars are gone from the file.](docs/media/redact.webp)
+
+<p align="center"><sub>The page is saved as a picture with the bar burned in. The words under it are not in the file any more. The person is invented.</sub></p>
+
+A black box on top of a word hides nothing: the word can still be copied. Here the page is drawn again without it. The tests open the finished file and look for the hidden words in every part of it.
+
+## All 52
+
+![The 52 tools with their icons, from Merge PDF and Split PDF to Repair PDF and PDF Studio](docs/media/tools.webp)
 
 | | |
 | --- | --- |
@@ -32,7 +60,11 @@ The tests check the same thing. `npm test` runs all 52 tools in Chrome, writes d
 | **Lock and hide** | Password (AES-256), unlock with your password, redact, metadata |
 | **Fix** | Compress, OCR, compare, repair, extract images, remove blank pages |
 
-PDF Studio combines several of these: mix pages from several files, add text, pictures, signatures and black bars, then export once. There is also a small Chrome extension that opens a tool from the toolbar.
+There is also a small Chrome extension that opens a tool from the toolbar.
+
+## Try it live
+
+The live version is at [yhatepdf.site](https://www.yhatepdf.site).
 
 ## Run it
 
@@ -66,7 +98,7 @@ npm test -- merge redact   # only these tools
 
 To try the extension, run `npm run extension`, unpack `public/downloads/yhatepdf-extension.zip`, and load the folder in `chrome://extensions` with Developer mode on.
 
-## How the code is laid out
+## How it is built
 
 | Path | What is in it |
 | --- | --- |
@@ -80,6 +112,7 @@ To try the extension, run `npm run extension`, unpack `public/downloads/yhatepdf
 | `lib/uploads.ts` | Counts every byte a page sends and shows it |
 | `public/sw.js` | Keeps opened tools for use without a connection |
 | `extension/` | The Chrome extension |
+| `scripts/make-media.mjs` | Films the pictures on this page |
 | `scripts/test-tools.mjs` | Runs each tool and opens the result to check it |
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) says how the parts work together. [docs/STORY.md](docs/STORY.md) says why it looks like this.

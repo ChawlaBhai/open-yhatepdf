@@ -19,3 +19,6 @@ npm-debug.log*
 # made by npm test
 /.test-files/
 /.test-out/
+
+# made while filming the pictures
+/.media/
